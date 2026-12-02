@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "TopChannel Melhorado",
+  "version": "0.4.1",
+  "description": "Moderniza a interface do TopChannel (TopSapp): login, painel, chat com balões 3D, modais, medidor de senha e player de áudio embutido.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://topchannel.sattvacabo.com.br/*"
+      ],
+      "css": [
+        "css/login.css",
+        "css/painel.css",
+        "css/chat.css",
+        "css/dialogos.css",
+        "css/lista.css",
+        "css/lateral.css",
+        "css/compositor.css",
+        "css/transferir.css",
+        "css/contato.css",
+        "css/volume.css",
+        "css/encerrar.css",
+        "css/faturas.css",
+        "css/menus.css",
+        "css/senha.css",
+        "css/encerrando.css",
+        "css/audio.css"
+      ],
+      "js": [
+        "js/chat.js",
+        "js/menus.js",
+        "js/senha.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://topchannel.sattvacabo.com.br/*"
+      ],
+      "js": [
+        "js/audio.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

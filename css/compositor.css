@@ -1,0 +1,351 @@
+/* TopChannel Melhorado — Barra de digitação (compositor) do chat.
+   Ancorada nos ids estáveis do site: #chatOptions, #messageActions, #composeMessage, #sendButton. */
+
+/* ---------- Barra ---------- */
+div:has(> #chatOptions) {
+  --tc-accent: #1fa5e6;
+  --tc-accent-2: #3b6cf6;
+  --tc-text: #0f2133;
+  --tc-muted: #5b6b7c;
+  position: relative; /* âncora do menu de mídia */
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 12px;
+  height: auto !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  background:
+    linear-gradient(135deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 60%, transparent),
+    rgba(255, 255, 255, .72) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 14px 30px -14px rgba(15, 33, 51, .45), inset 0 1px 0 #fff !important;
+}
+
+/* ---------- Ações à esquerda: Mídia / Encerrar ---------- */
+#chatOptions {
+  flex: none;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 118px !important;
+  height: 76px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+/* separador original */
+#chatOptions > div:nth-child(2) { display: none !important; }
+
+#chatOptions button {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100% !important;
+  height: 34px !important;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  cursor: pointer;
+  font-family: inherit !important;
+  border-radius: 12px !important;
+  transition: transform .15s, background .2s, box-shadow .2s, border-color .2s;
+}
+#chatOptions button svg {
+  flex: none;
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+}
+#chatOptions button span,
+#chatOptions button p {
+  margin: 0 !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1 !important;
+}
+/* MÍDIA (azul suave) */
+#chatOptions > div:first-child { width: 100% !important; height: auto !important; margin: 0 !important; }
+#chatOptions > div:first-child > button {
+  color: var(--tc-accent-2) !important;
+  background: rgba(59, 108, 246, .1) !important;
+  border: 1px solid rgba(59, 108, 246, .22) !important;
+}
+#chatOptions > div:first-child > button svg { fill: var(--tc-accent-2) !important; color: var(--tc-accent-2) !important; }
+#chatOptions > div:first-child > button:hover { background: rgba(59, 108, 246, .2) !important; transform: translateY(-1px); }
+/* ENCERRAR (vermelho suave) */
+#chatOptions > button {
+  color: #dc2626 !important;
+  background: rgba(239, 68, 68, .1) !important;
+  border: 1px solid rgba(239, 68, 68, .22) !important;
+}
+#chatOptions > button svg { fill: #dc2626 !important; color: #dc2626 !important; }
+#chatOptions > button:hover { background: #ef4444 !important; color: #fff !important; transform: translateY(-1px); }
+#chatOptions > button:hover svg { fill: #fff !important; color: #fff !important; }
+
+/* ---------- Grupo central ---------- */
+div:has(> #composeMessage) {
+  flex: 1 1 auto;
+  display: flex !important;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  height: 76px !important;
+  background: transparent !important;
+}
+
+/* Ações do texto: limpar / transferir (ícones redondos) */
+#messageActions {
+  flex: none;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 34px !important;
+  height: 76px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+#messageActions > div { display: none !important; }
+#messageActions button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer;
+  background: rgba(15, 33, 51, .06) !important;
+  border: 1px solid rgba(15, 33, 51, .08) !important;
+  border-radius: 50% !important;
+  transition: transform .15s, background .2s, border-color .2s;
+}
+#messageActions button svg { width: 15px !important; height: 15px !important; color: var(--tc-muted) !important; fill: var(--tc-muted) !important; transition: color .2s, fill .2s; }
+#messageActions button:hover {
+  background: rgba(31, 165, 230, .16) !important;
+  border-color: rgba(31, 165, 230, .35) !important;
+  transform: translateY(-1px);
+}
+#messageActions button:hover svg { color: var(--tc-accent-2) !important; fill: var(--tc-accent-2) !important; }
+
+/* ---------- Campo de texto ---------- */
+#composeMessage {
+  flex: 1 1 auto;
+  display: flex !important;
+  align-self: stretch;
+  width: auto !important;
+  min-width: 0;
+  height: 76px !important;   /* mesma altura dos botões laterais e do Enviar */
+  min-height: 0 !important;
+  overflow: visible !important; /* não corta o brilho de foco do campo */
+  background: transparent !important;
+}
+#composeMessage .MuiTextField-root {
+  background: transparent !important;   /* o site pinta este contêiner de branco, com cantos retos */
+  border-radius: 0;
+  display: flex !important;
+  flex: 1 1 auto;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+
+#composeMessage .MuiFilledInput-root {
+  position: relative;
+  flex: 1 1 auto;
+  align-items: stretch !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 12px 18px !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(246, 250, 255, .94)) !important;
+  border: 1px solid rgba(15, 33, 51, .12);
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 2px 5px rgba(15, 33, 51, .07),
+    inset 0 -1px 0 rgba(255, 255, 255, .9),
+    0 1px 0 rgba(255, 255, 255, .8);
+  transition: box-shadow .25s ease, border-color .25s ease, background .25s ease, transform .2s ease;
+}
+#composeMessage .MuiFilledInput-root:hover {
+  border-color: rgba(31, 165, 230, .45);
+  background: #fff !important;
+}
+#composeMessage .MuiFilledInput-root:before { display: none !important; }
+
+#composeMessage .MuiFilledInput-root:after { display: none !important; }
+#composeMessage .MuiFilledInput-root.Mui-focused {
+  background: #fff !important;
+  border-color: var(--tc-accent);
+  box-shadow:
+    0 0 0 4px rgba(31, 165, 230, .18),
+    0 12px 24px -14px rgba(31, 120, 230, .55),
+    inset 0 2px 5px rgba(15, 33, 51, .04);
+}
+
+#composeMessage textarea {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 100% !important;       /* preenche o campo; passou de 3 linhas, rola por dentro */
+  max-height: none !important;
+  padding: 0 !important;
+  resize: none;
+  overflow-x: hidden !important;
+  font-family: inherit !important;
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+  letter-spacing: .005em;
+  color: var(--tc-text) !important;
+  caret-color: var(--tc-accent-2);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 33, 51, .3) transparent;
+}
+#composeMessage textarea::selection { background: rgba(31, 165, 230, .28); }
+#composeMessage textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+  font-style: italic;
+  transition: opacity .25s ease, transform .25s ease;
+}
+#composeMessage textarea:focus::placeholder { opacity: .45; transform: translateX(4px); }
+
+/* ---------- Botão Enviar ---------- */
+#sendButton {
+  position: relative;
+  flex: none;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 92px !important;
+  height: 76px !important;
+  min-width: 0;
+  cursor: pointer;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em;
+  color: #fff !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%),
+    linear-gradient(135deg, rgba(31, 165, 230, .95), rgba(59, 108, 246, .95)) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 22px -8px rgba(31, 120, 230, .65), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s, box-shadow .2s, opacity .2s !important;
+}
+/* ícone de avião de papel antes do texto */
+#sendButton::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 2L11 13'/><path d='M22 2l-7 20-4-9-9-4 20-7z'/></svg>") center / contain no-repeat;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+#sendButton:hover { transform: translateY(-1px); filter: brightness(1.08); }
+#sendButton:hover::before { transform: translate(2px, -2px); }
+#sendButton:active { transform: scale(.97); }
+#sendButton:focus-visible { outline: 3px solid rgba(31, 165, 230, .45); outline-offset: 2px; }
+#sendButton:disabled, #sendButton.Mui-disabled, #sendButton[disabled] {
+  opacity: .5;
+  filter: saturate(.6);
+  transform: none;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+@media (max-width: 900px) {
+  #chatOptions { width: 44px !important; }
+  #chatOptions button { padding: 0 !important; justify-content: center; }
+  #chatOptions button span, #chatOptions button p { display: none !important; }
+  #sendButton { width: 64px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  div:has(> #chatOptions) * { transition: none !important; }
+}
+
+/* ---------- Menu de mídia (Áudio / Tela / Outros) ---------- */
+#chatOptions > div:first-child > div {
+  box-sizing: border-box;
+  width: 280px !important;
+  height: auto !important;
+  padding: 14px 10px 10px !important;
+  /* ancorado na borda de cima da barra, crescendo para cima */
+  position: absolute !important;
+  top: auto !important;
+  bottom: calc(100% + 10px) !important;
+  left: 12px !important;
+  margin: 0 !important;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 60%, transparent),
+    rgba(250, 252, 255, .92) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 50px -16px rgba(10, 25, 41, .5), inset 0 1px 0 #fff !important;
+  animation: tc-pop-in .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes tc-pop-in {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+#chatOptions > div:first-child > div > div {
+  display: flex !important;
+  justify-content: space-around;
+  gap: 4px;
+  height: auto !important;
+}
+#chatOptions > div:first-child > div > div > div {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  width: 82px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 4px !important;
+  cursor: pointer;
+  border-radius: 16px;
+  transition: transform .15s, background .2s;
+}
+#chatOptions > div:first-child > div > div > div:hover { background: rgba(31, 165, 230, .12); transform: translateY(-2px); }
+#chatOptions > div:first-child > div > div > div > div {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100% !important;
+  height: auto !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--tc-text) !important;
+  text-align: center;
+}
+#chatOptions > div:first-child > div img {
+  width: 46px !important;
+  height: 46px !important;
+  margin: 0 !important;
+  filter: drop-shadow(0 6px 8px rgba(15, 33, 51, .25));
+  transition: transform .2s;
+}
+#chatOptions > div:first-child > div > div > div:hover img { transform: scale(1.08); }
+#chatOptions > div:first-child > div br { display: none; }
+/* input[type=file] do "Outros" continua escondido (o site o aciona por clique) */
+#chatOptions > div:first-child > div .MuiInputBase-root { display: none !important; }

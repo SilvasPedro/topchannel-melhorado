@@ -1,0 +1,114 @@
+/* TopChannel Melhorado — Modal de carregamento "Encerrando atendimento..." (aparece depois de confirmar o encerramento).
+   No código do site é o mesmo Modal do "Encerrar atendimento", em estado de loading:
+     <div class="paper"> <h2>Encerrando atendimento...</h2> <LinearProgress/> </div>
+   Paper = div com h2 seguido direto de uma barra de progresso linear do MUI (sem <p> nem campos). */
+
+/* Fundo */
+div:has(~ div > h2 + .MuiLinearProgress-root) {
+  background: rgba(10, 25, 41, .5) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Card */
+div:has(> h2 + .MuiLinearProgress-root) {
+  --tc-muted: #5b6b7c;
+  width: min(340px, calc(100vw - 32px)) !important;
+  height: auto !important;
+  box-sizing: border-box;
+  padding: 84px 28px 28px !important;   /* espaço para o ícone no topo */
+  text-align: center;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 55%, rgba(20, 184, 166, .07)),
+    rgba(250, 252, 255, .9) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 #fff !important;
+  outline: none;
+  /* só opacidade: o site centraliza o modal com transform */
+  animation: tc-ov-in .2s ease-out both;
+}
+
+/* Ícone em destaque com um halo que pulsa (padrão neutro: relógio azul) */
+div:has(> h2 + .MuiLinearProgress-root)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>") center / 22px no-repeat,
+    linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 10px 22px -6px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 6px rgba(255, 255, 255, .7);
+  animation: tc-halo 1.6s ease-out infinite;
+}
+@keyframes tc-halo {
+  0%   { box-shadow: 0 10px 22px -6px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 6px rgba(255, 255, 255, .7), 0 0 0 6px rgba(59, 108, 246, .35); }
+  100% { box-shadow: 0 10px 22px -6px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 6px rgba(255, 255, 255, .7), 0 0 0 20px rgba(59, 108, 246, 0); }
+}
+
+/* Título + frase de apoio */
+div:has(> h2 + .MuiLinearProgress-root) > h2 {
+  margin: 0 0 18px !important;
+  font-family: inherit !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  color: #0f2133 !important;
+}
+div:has(> h2 + .MuiLinearProgress-root) > h2::after {
+  content: "Aguarde um instante";
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--tc-muted);
+}
+
+/* Barra de progresso linear (indeterminada), em degradê rosa/vermelho */
+div:has(> h2 + .MuiLinearProgress-root) > .MuiLinearProgress-root {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: rgba(15, 33, 51, .1) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 33, 51, .15);
+}
+div:has(> h2 + .MuiLinearProgress-root) > .MuiLinearProgress-root .MuiLinearProgress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #4f6cf5) !important;
+}
+/* o MUI usa uma barra "tracejada" de fundo no modo buffer; neutraliza */
+div:has(> h2 + .MuiLinearProgress-root) > .MuiLinearProgress-root .MuiLinearProgress-dashed { display: none; }
+
+
+/* ---- Encerrando atendimento: vermelho + ícone de desligar (igual ao modal "Encerrar atendimento") ---- */
+div[data-tc-loading="encerrar"]:has(> h2 + .MuiLinearProgress-root)::before {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M18.4 6.6a9 9 0 1 1-12.8 0'/><path d='M12 2v9'/></svg>") center / 22px no-repeat,
+    linear-gradient(135deg, #fb7185, #e11d48);
+  animation-name: tc-halo-rose;
+}
+div[data-tc-loading="encerrar"]:has(> h2 + .MuiLinearProgress-root) > .MuiLinearProgress-root .MuiLinearProgress-bar { background: linear-gradient(90deg, #fb7185, #e11d48) !important; }
+div[data-tc-loading="encerrar"]:has(> h2 + .MuiLinearProgress-root) { background: linear-gradient(160deg, rgba(239, 68, 68, .08), rgba(99, 102, 241, .07) 55%, rgba(31, 165, 230, .08)), rgba(250, 252, 255, .9) !important; }
+@keyframes tc-halo-rose {
+  0%   { box-shadow: 0 10px 22px -6px rgba(225, 29, 72, .6), inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 6px rgba(255, 255, 255, .7), 0 0 0 6px rgba(244, 63, 94, .35); }
+  100% { box-shadow: 0 10px 22px -6px rgba(225, 29, 72, .6), inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 6px rgba(255, 255, 255, .7), 0 0 0 20px rgba(244, 63, 94, 0); }
+}
+
+/* ---- Transferindo atendimento: azul + ícone de transferir ---- */
+div[data-tc-loading="transferir"]:has(> h2 + .MuiLinearProgress-root)::before {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13'/></svg>") center / 22px no-repeat,
+    linear-gradient(135deg, #38bdf8, #4f6cf5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div:has(> h2 + .MuiLinearProgress-root) { animation: none; }
+  div:has(> h2 + .MuiLinearProgress-root)::before { animation: none; }
+}

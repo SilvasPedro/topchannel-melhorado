@@ -1,0 +1,315 @@
+/* TopChannel Melhorado — Coluna direita: dados do cliente e histórico (mensagens prontas ocultas).
+   Ancorado em ids estáveis (#rightQuickMessages, #ConversationHistory), não nas classes jssNN. */
+
+/* ---------- Coluna ---------- */
+body:has(#rightQuickMessages) div:has(> #rightQuickMessages) {
+  --tc-accent: #1fa5e6;
+  --tc-accent-2: #3b6cf6;
+  --tc-text: #0f2133;
+  --tc-muted: #5b6b7c;
+}
+
+/* ---------- Conteúdo ---------- */
+#rightQuickMessages {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  height: auto !important;
+  max-height: 100%;
+  padding: 16px 14px 8px !important;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: transparent !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 33, 51, .3) transparent;
+}
+div:has(> #rightQuickMessages) { display: flex !important; flex-direction: column; }
+div:has(> #rightQuickMessages) > #rightQuickMessages { flex: 1 1 auto; min-height: 0; }
+
+/* Mensagens prontas desativadas (o time não usa): título, busca e lista ficam ocultos
+   e o espaço é todo do cliente e do histórico. */
+#rightQuickMessages .MuiTextField-root,
+#rightQuickMessages > ul.MuiList-root { display: none !important; }
+
+/* ---------- Dados do cliente ---------- */
+#rightQuickMessages > ul + div {
+  flex: none;
+  padding: 16px 16px 10px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .5));
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px -14px rgba(15, 33, 51, .45), inset 0 1px 0 #fff;
+}
+/* cabeçalho: avatar + nome */
+#rightQuickMessages > ul + div > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(15, 33, 51, .08);
+}
+#rightQuickMessages > ul + div > div:first-child > svg {
+  box-sizing: content-box;
+  flex: none;
+  width: 14px !important;
+  height: 14px !important;
+  padding: 9px;
+  color: #fff !important;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 6px 14px -4px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+#rightQuickMessages > ul + div > div:first-child > div > div:first-child {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--tc-text) !important;
+}
+/* Linha "api" sob o nome: oculta */
+#rightQuickMessages > ul + div > div:first-child > div > div:last-child { display: none !important; }
+/* linhas de dados */
+#rightQuickMessages > ul + div > div:last-child { height: auto !important; }
+#rightQuickMessages > ul + div > div:last-child > div {
+  height: auto !important;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(15, 33, 51, .1);
+}
+#rightQuickMessages > ul + div > div:last-child > div:last-child { border-bottom: 0; }
+#rightQuickMessages > ul + div p {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+  margin: 0 !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: var(--tc-text) !important;
+  word-break: break-word;
+}
+#rightQuickMessages > ul + div p strong {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--tc-muted);
+}
+#rightQuickMessages > ul + div p br { display: none; }
+#rightQuickMessages > ul + div p em { grid-column: 1 / -1; font-style: normal; color: var(--tc-muted); font-size: 11.5px; }
+
+/* ---------- Histórico: "Últimos atendimentos" em linha do tempo ---------- */
+#ConversationHistory {
+  flex: 1 1 auto;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+#ConversationHistory > div {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+  background: transparent !important;
+}
+
+/* Título com ícone de relógio/histórico */
+#ConversationHistory > div > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 2px 10px;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--tc-muted) !important;
+}
+#ConversationHistory > div > div:first-child::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'/><path d='M3 3v5h5M12 7v5l3 2'/></svg>") center / 13px no-repeat,
+    linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 5px 10px -4px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* Lista = linha do tempo */
+#ConversationHistory ul.MuiList-root {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: auto !important;
+  max-height: none;
+  overflow-y: auto;
+  margin: 0 !important;
+  padding: 4px 6px 6px 20px !important;
+  border: 0 !important;
+  background: transparent !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 33, 51, .3) transparent;
+}
+/* trilho vertical */
+#ConversationHistory ul.MuiList-root::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(31, 165, 230, .55), rgba(148, 163, 184, .25));
+}
+
+/* Card de cada atendimento */
+#ConversationHistory li.MuiListItem-root {
+  position: relative;
+  flex: none;
+  padding: 10px 12px !important;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .55)) !important;
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 14px !important;
+  box-shadow: 0 6px 14px -10px rgba(15, 33, 51, .45), inset 0 1px 0 #fff;
+  transition: transform .15s, box-shadow .2s, border-color .2s;
+}
+#ConversationHistory li.MuiListItem-root:hover {
+  transform: translateX(2px);
+  border-color: rgba(31, 165, 230, .45);
+  box-shadow: 0 12px 20px -12px rgba(15, 33, 51, .5), inset 0 1px 0 #fff;
+}
+/* ponto na linha do tempo */
+#ConversationHistory li.MuiListItem-root::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 17px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
+}
+#ConversationHistory li.MuiListItem-root:first-child::before {
+  background: linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 0 0 6px rgba(31, 165, 230, .22);
+}
+
+/* Texto */
+#ConversationHistory li.MuiListItem-root > div { width: 100%; }
+#ConversationHistory li .MuiListItemText-root { margin: 0 !important; }
+#ConversationHistory li .MuiListItemText-primary {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--tc-text) !important;
+}
+/* hora com relógio */
+#ConversationHistory li time,
+#ConversationHistory li time * { color: var(--tc-muted) !important; }
+#ConversationHistory li div:has(> time) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 5px;
+  margin-top: 4px;
+  text-align: left !important;
+}
+#ConversationHistory li div:has(> time)::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: none;
+  opacity: .8;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b7c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>") center / contain no-repeat;
+}
+#ConversationHistory li time {
+  font-family: inherit !important;
+  font-size: 10.5px !important;
+  font-weight: 500;
+}
+
+/* Vazio ("Nenhuma conversa.") = card cinza tracejado, sem linha do tempo */
+#ConversationHistory ul.MuiList-root:not(:has(time)) { padding-left: 6px !important; }
+#ConversationHistory ul.MuiList-root:not(:has(time))::before { display: none; }
+#ConversationHistory li.MuiListItem-root:not(:has(time)) {
+  justify-content: center;
+  gap: 8px;
+  cursor: default;
+  background: linear-gradient(135deg, rgba(148, 163, 184, .18), rgba(148, 163, 184, .08)) !important;
+  border: 1px dashed rgba(100, 116, 139, .35);
+  box-shadow: none;
+  transform: none !important;
+}
+#ConversationHistory li.MuiListItem-root:not(:has(time))::before { display: none; }
+#ConversationHistory li.MuiListItem-root:not(:has(time)) * {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-align: center;
+  color: #64748b !important;
+}
+
+/* ---------- Logo no rodapé da coluna (menor, com efeito 3D) ---------- */
+/* O logo sai do card: o card encurta e o logo fica solto sobre o fundo da página, logo abaixo dele */
+body:has(#rightQuickMessages) div:has(> #rightQuickMessages) {
+  position: relative;
+  margin-bottom: 72px !important;
+}
+div:has(> #rightQuickMessages) > div:last-child:not(#rightQuickMessages) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 25px);   /* sobe o logo para a base ficar na mesma linha do fim da barra de digitação */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  perspective: 500px;
+}
+div:has(> #rightQuickMessages) > div:last-child:not(#rightQuickMessages) img {
+  width: 150px !important;
+  height: auto !important;
+  max-width: 100%;
+  opacity: 1;
+  cursor: default;
+  /* extrusão: várias sombras duras empilhadas formam a "espessura", e uma sombra suave dá a profundidade */
+  filter:
+    drop-shadow(0 1px 0 #2a9fd2)
+    drop-shadow(0 4px 4px rgba(15, 60, 110, .18));
+  transform: rotateX(3deg);
+  transform-origin: 50% 100%;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s ease;
+}
+/* Hover discreto: só a imagem reage (não a faixa inteira) e sem mover/inclinar,
+   para não "tremer" quando o mouse passa na borda. Apenas a sombra fica um pouco mais suave e longa. */
+div:has(> #rightQuickMessages) > div:last-child:not(#rightQuickMessages) img:hover {
+  filter:
+    drop-shadow(0 1px 0 #2a9fd2)
+    drop-shadow(0 5px 5px rgba(15, 60, 110, .22));
+}
+@media (prefers-reduced-motion: reduce) {
+  div:has(> #rightQuickMessages) > div:last-child:not(#rightQuickMessages) img { transition: none; }
+}
+

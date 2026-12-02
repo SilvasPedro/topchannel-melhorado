@@ -1,0 +1,339 @@
+/* TopChannel Melhorado — Modal "Lista de Atendimentos" (filtros + tabela) + calendário.
+   Paper = div com h2 + div que contém a tabela (não depende das classes jssNN). */
+
+div:has(~ div > h2 + div > .MuiTableContainer-root) {
+  background: rgba(10, 25, 41, .5) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+div:has(> h2 + div > .MuiTableContainer-root) {
+  --tc-accent: #1fa5e6;
+  --tc-accent-2: #3b6cf6;
+  --tc-text: #0f2133;
+  --tc-muted: #5b6b7c;
+  width: min(1000px, calc(100vw - 32px)) !important;
+  max-height: calc(100vh - 48px);
+  box-sizing: border-box;
+  padding: 24px 28px 22px !important;
+  display: flex !important;
+  flex-direction: column;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 55%, rgba(20, 184, 166, .06)),
+    rgba(250, 252, 255, .88) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 #fff !important;
+  /* só opacidade: o site centraliza o modal com transform */
+  animation: tc-ov-in .25s ease-out both;
+}
+
+/* Título */
+div:has(> h2 + div > .MuiTableContainer-root) > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px !important;
+  font-family: inherit !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: var(--tc-text) !important;
+}
+div:has(> h2 + div > .MuiTableContainer-root) > h2 > svg {
+  box-sizing: content-box;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 9px;
+  color: #fff !important;
+  fill: #fff !important;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 8px 18px -6px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+/* Conteúdo ocupa o espaço restante */
+div:has(> h2 + div > .MuiTableContainer-root) > h2 + div {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Filtros */
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-container {
+  align-items: flex-end !important;
+  margin: 0 !important;
+  width: 100% !important;
+  gap: 12px;
+  flex-wrap: nowrap !important;
+}
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-item { padding: 0 !important; max-width: none !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-grid-xs-12 { flex: 1 1 auto !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-grid-xs-6 { flex: 0 0 150px !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-grid-xs-2 { flex: 0 0 auto !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiFormControl-root { width: 100% !important; margin: 0 !important; }
+
+/* Rótulos */
+div:has(> h2 + div > .MuiTableContainer-root) label {
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--tc-muted) !important;
+}
+
+/* Campo de busca (Material "underline") vira campo arredondado */
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInputBase-root {
+  min-height: 42px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, .8);
+  border: 1px solid rgba(15, 33, 51, .12);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 3px rgba(15, 33, 51, .06);
+  transition: box-shadow .2s, border-color .2s, background .2s;
+}
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInput-underline:before,
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInput-underline:after { display: none !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInputBase-root.Mui-focused {
+  background: #fff;
+  border-color: var(--tc-accent);
+  box-shadow: 0 0 0 4px rgba(31, 165, 230, .2);
+}
+/* Rótulo da busca vira placeholder dentro do campo (por cima do fundo branco) */
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInputLabel-formControl {
+  z-index: 2;
+  pointer-events: none;
+  transform: translate(14px, 13px) scale(1) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInputLabel-shrink { display: none; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInputLabel-formControl + .MuiInput-formControl { margin-top: 0 !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiInputBase-input {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  color: var(--tc-text) !important;
+}
+
+/* Datas */
+div:has(> h2 + div > .MuiTableContainer-root) .react-datepicker-wrapper { display: block; width: 100%; }
+div:has(> h2 + div > .MuiTableContainer-root) .react-datepicker__input-container input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  margin-top: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--tc-text);
+  background: rgba(255, 255, 255, .8);
+  border: 1px solid rgba(15, 33, 51, .12) !important;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 3px rgba(15, 33, 51, .06);
+  outline: none;
+  transition: box-shadow .2s, border-color .2s, background .2s;
+}
+div:has(> h2 + div > .MuiTableContainer-root) .react-datepicker__input-container input:focus {
+  background: #fff;
+  border-color: var(--tc-accent) !important;
+  box-shadow: 0 0 0 4px rgba(31, 165, 230, .2);
+}
+
+/* Botão Procurar (azul acrílico) */
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-item > button.MuiButton-contained {
+  height: 42px;
+  padding: 0 20px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .92), rgba(59, 108, 246, .92)) !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 8px 22px -6px rgba(31, 120, 230, .6), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s !important;
+}
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-item > button.MuiButton-contained svg { fill: #fff !important; color: #fff !important; }
+
+/* Tabela */
+div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  height: auto !important;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 24px -16px rgba(15, 33, 51, .35);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 33, 51, .3) transparent;
+}
+div:has(> h2 + div > .MuiTableContainer-root) .MuiTable-root { border-collapse: separate; border-spacing: 0; }
+div:has(> h2 + div > .MuiTableContainer-root) th.MuiTableCell-head {
+  padding: 12px 14px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tc-muted) !important;
+  background: rgba(236, 243, 251, .92) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(15, 33, 51, .1) !important;
+}
+div:has(> h2 + div > .MuiTableContainer-root) td.MuiTableCell-body {
+  padding: 11px 14px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  color: var(--tc-text) !important;
+  border-bottom: 1px solid rgba(15, 33, 51, .06) !important;
+}
+div:has(> h2 + div > .MuiTableContainer-root) .MuiTableBody-root .MuiTableRow-root { transition: background .15s; cursor: pointer; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiTableBody-root .MuiTableRow-root:nth-child(even) { background: rgba(15, 33, 51, .025); }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiTableBody-root .MuiTableRow-root:hover { background: rgba(31, 165, 230, .14) !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiTableBody-root .MuiTableRow-root:hover td:first-child { box-shadow: inset 3px 0 0 var(--tc-accent); }
+
+/* Estado vazio */
+div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root:has(tbody:empty)::after {
+  content: "Nenhum atendimento para exibir";
+  display: block;
+  padding: 70px 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tc-muted);
+  opacity: .8;
+}
+
+/* Rodapé / Cancelar */
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px !important;
+  height: auto !important;
+}
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) > :last-child { margin-left: auto; }
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) > div { display: flex; gap: 10px; }
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) button {
+  height: 42px;
+  padding: 0 22px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em;
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 55%), rgba(51, 65, 85, .8) !important;
+  border: 1px solid rgba(255, 255, 255, .5) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 8px 20px -8px rgba(15, 33, 51, .6), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s !important;
+}
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) button svg { fill: #fff !important; color: #fff !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-item > button.MuiButton-contained:hover,
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) button:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+/* Calendário (react-datepicker) */
+.react-datepicker {
+  font-family: "Inter", "Roboto", system-ui, sans-serif !important;
+  background: rgba(255, 255, 255, .95) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 50px -16px rgba(10, 25, 41, .5) !important;
+  overflow: hidden;
+}
+.react-datepicker__header {
+  background: linear-gradient(135deg, rgba(31, 165, 230, .14), rgba(99, 102, 241, .12)) !important;
+  border-bottom: 1px solid rgba(15, 33, 51, .08) !important;
+}
+.react-datepicker__current-month, .react-datepicker-time__header, .react-datepicker__day-name { color: #0f2133 !important; font-weight: 600; }
+.react-datepicker__day { border-radius: 10px !important; transition: background .15s; }
+.react-datepicker__day:hover { background: rgba(31, 165, 230, .18) !important; }
+.react-datepicker__day--selected, .react-datepicker__day--keyboard-selected {
+  color: #fff !important;
+  background: linear-gradient(135deg, #1fa5e6, #3b6cf6) !important;
+  box-shadow: 0 6px 14px -4px rgba(59, 108, 246, .6);
+}
+.react-datepicker__day--today { font-weight: 700; color: #3b6cf6; }
+.react-datepicker__triangle { display: none !important; }
+
+@media (max-width: 760px) {
+  div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-container { flex-wrap: wrap !important; }
+  div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-grid-xs-12 { flex: 1 1 100% !important; }
+  div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-grid-xs-6 { flex: 1 1 40% !important; }
+  div:has(> h2 + div > .MuiTableContainer-root) { padding: 18px 16px !important; }
+}
+
+/* ---- Iniciar Chat: select, botões extras e estados ---- */
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-item:has(.MuiSelect-root) { flex: 0 0 220px !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiGrid-item:has(> button) { flex: 0 0 auto !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiSelect-select { padding: 0 24px 0 0 !important; min-height: 0; line-height: 40px; background: transparent !important; }
+div:has(> h2 + div > .MuiTableContainer-root) .MuiSelect-icon { color: var(--tc-accent-2) !important; fill: var(--tc-accent-2) !important; right: 8px; }
+
+/* Botões do rodapé em grupo: Contato TopSapp (verde-água) e Novo contato (azul) */
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) > div > button:first-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(20, 184, 166, .92), rgba(16, 150, 180, .92)) !important;
+  box-shadow: 0 8px 22px -6px rgba(16, 150, 160, .6), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+}
+:is(div:has(> h2 + div > .MuiTableContainer-root) > div:last-child:not(:has(> .MuiTableContainer-root)), div:has(> h2 + div > .MuiTableContainer-root) .MuiTableContainer-root + div) > div > button:last-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .92), rgba(59, 108, 246, .92)) !important;
+  box-shadow: 0 8px 22px -6px rgba(31, 120, 230, .6), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+}
+
+/* Desabilitado (ex.: Procurar sem texto) */
+div:has(> h2 + div > .MuiTableContainer-root) button.MuiButton-contained.Mui-disabled,
+div:has(> h2 + div > .MuiTableContainer-root) button.MuiButton-contained:disabled {
+  opacity: .5;
+  filter: saturate(.7);
+  transform: none !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  color: #fff !important;
+}
+
+/* Menus (lista do select) */
+.MuiPopover-root .MuiMenu-paper, .MuiPopover-root .MuiPopover-paper {
+  margin-top: 6px;
+  background: rgba(255, 255, 255, .92) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 16px !important;
+  box-shadow: 0 24px 50px -16px rgba(10, 25, 41, .5) !important;
+  padding: 6px;
+}
+.MuiMenu-list { padding: 0 !important; }
+.MuiMenu-list .MuiMenuItem-root {
+  min-height: 38px;
+  margin: 2px 0;
+  border-radius: 10px;
+  font-family: "Inter", "Roboto", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  color: #0f2133 !important;
+  transition: background .15s;
+}
+.MuiMenu-list .MuiMenuItem-root:hover { background: rgba(31, 165, 230, .14) !important; }
+.MuiMenu-list .MuiMenuItem-root.Mui-selected {
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(31, 165, 230, .92), rgba(59, 108, 246, .92)) !important;
+}

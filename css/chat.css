@@ -1,0 +1,523 @@
+/* TopChannel Melhorado — Modal de conversa + chat (balões 3D e pattern de fundo) */
+
+body:has(#contentCenterHeader) {
+  --tc-accent: #1fa5e6;
+  --tc-accent-2: #3b6cf6;
+  --tc-text: #0f2133;
+  --tc-muted: #5b6b7c;
+  /* Pattern: ícones de chat, círculos e cruzes em tile 120px, bem sutil */
+  --tc-pattern: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%231f6fb5' stroke-opacity='.13' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M14 16h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H26l-8 7v-7h-4a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z'/><circle cx='84' cy='22' r='7'/><path d='M60 70v12M54 76h12'/><path d='M96 80l8 8M104 80l-8 8'/><rect x='20' y='84' width='16' height='16' rx='5'/><circle cx='64' cy='104' r='2.5' fill='%231f6fb5' fill-opacity='.13'/><circle cx='108' cy='52' r='2.5' fill='%231f6fb5' fill-opacity='.13'/><circle cx='52' cy='36' r='2.5' fill='%231f6fb5' fill-opacity='.13'/></svg>");
+}
+
+/* Fundo escurecido com desfoque atrás do modal */
+body:has(#contentCenterHeader) div:has(~ [data-tc-view="modal"]) {
+  background: rgba(10, 25, 41, .45) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Modal */
+[data-tc-view="modal"] {
+  background: rgba(244, 249, 255, .82) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .8) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+  padding: 20px 24px 18px !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  animation: tc-modal-in .3s cubic-bezier(.2, .8, .2, 1) both;
+}
+/* só opacidade: o site centraliza o modal com transform */
+@keyframes tc-modal-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Cabeçalho do modal */
+[data-tc-view="modal"] > #contentCenterHeader {
+  padding: 4px 4px 14px !important;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(15, 33, 51, .1) !important;
+  height: auto !important;
+}
+[data-tc-view="modal"] > #contentCenterHeader svg { color: var(--tc-accent-2); fill: currentColor; }
+[data-tc-view="modal"] > #contentCenterHeader > div:first-child > div > div:first-child {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--tc-text) !important;
+}
+[data-tc-view="modal"] > #contentCenterHeader > div:first-child > div > div:last-child {
+  color: var(--tc-muted) !important;
+}
+[data-tc-view="modal"] > #contentCenterHeader time { color: var(--tc-muted) !important; font-size: 12px !important; }
+[data-tc-view="modal"] > #contentCenterHeader button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 0 4px auto !important;
+  box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(239, 68, 68, .1) !important;
+  transition: background .2s, transform .15s;
+}
+[data-tc-view="modal"] > #contentCenterHeader button svg {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  flex: none;
+  color: #ef4444 !important;
+  fill: #ef4444 !important;
+}
+[data-tc-view="modal"] > #contentCenterHeader button:hover { background: rgba(239, 68, 68, .22) !important; transform: rotate(90deg); }
+
+/* Área de mensagens com pattern */
+body:has(#contentCenterHeader) [class*="react-scroll-to-bottom--css"]:has(> [data-tc-chat]) {
+  background:
+    var(--tc-pattern),
+    linear-gradient(160deg, rgba(220, 236, 252, .75), rgba(233, 228, 252, .6) 55%, rgba(215, 244, 238, .65)) !important;
+  background-size: 120px 120px, auto !important;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: inset 0 2px 10px rgba(15, 33, 51, .08);
+}
+[data-tc-chat] {
+  padding: 16px 18px !important;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 33, 51, .3) transparent;
+}
+
+/* Linha de mensagem */
+[data-tc-chat] > [data-tc-dir] {
+  display: flex !important;
+  flex-direction: column;
+  margin: 0 0 14px !important;
+  max-width: 78%;
+  animation: tc-bubble-in .25s ease-out both;
+}
+@keyframes tc-bubble-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+[data-tc-chat] > [data-tc-dir="in"]  { align-items: flex-start; margin-right: auto !important; }
+[data-tc-chat] > [data-tc-dir="out"] { align-items: flex-end;   margin-left: auto !important; }
+
+/* Meta (hora | nome) */
+[data-tc-chat] > [data-tc-dir] > span:first-child {
+  font-size: 11px !important;
+  font-weight: 500;
+  color: var(--tc-muted) !important;
+  margin: 0 8px 4px !important;
+  text-align: inherit;
+}
+
+/* Balão 3D */
+[data-tc-chat] > [data-tc-dir] > div {
+  position: relative;
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 11px 15px !important;
+  box-sizing: border-box;
+  border-radius: 20px !important;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left !important;
+  white-space: pre-wrap;
+  transition: transform .18s, box-shadow .18s;
+}
+[data-tc-chat] > [data-tc-dir] > div:hover { transform: translateY(-2px); }
+
+/* Recebida: vidro/porcelana com aresta inferior */
+[data-tc-chat] > [data-tc-dir="in"] > div {
+  color: var(--tc-text) !important;
+  border-bottom-left-radius: 6px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eef3f9 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 rgba(15, 33, 51, .06),
+    0 3px 0 #c9d5e3,
+    0 12px 18px -8px rgba(15, 33, 51, .35);
+}
+[data-tc-chat] > [data-tc-dir="in"] > div:hover {
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(15, 33, 51, .06), 0 5px 0 #c9d5e3, 0 18px 24px -10px rgba(15, 33, 51, .4);
+}
+
+/* Enviada (bot/operador): azul brilhante com relevo */
+[data-tc-chat] > [data-tc-dir="out"] > div {
+  color: #fff !important;
+  text-shadow: 0 1px 1px rgba(0, 30, 80, .35);
+  border-bottom-right-radius: 6px !important;
+  background: linear-gradient(180deg, #2f7ae5 0%, #1e4fc2 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    inset 0 -2px 0 rgba(0, 10, 70, .25),
+    0 3px 0 #123a91,
+    0 12px 20px -8px rgba(20, 60, 170, .65);
+}
+[data-tc-chat] > [data-tc-dir="out"] > div:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 0 rgba(0, 10, 70, .25), 0 5px 0 #123a91, 0 18px 26px -10px rgba(20, 60, 170, .75);
+}
+[data-tc-chat] > [data-tc-dir] > div span { color: inherit !important; }
+
+/* Botões do rodapé do modal (acrílico) */
+[data-tc-view="modal"] div:has(> button.MuiButton-contained + button.MuiButton-contained) {
+  gap: 12px;
+  padding-top: 14px;
+  height: auto !important;
+}
+[data-tc-view="modal"] div:has(> button.MuiButton-contained + button.MuiButton-contained) > button {
+  position: relative;
+  overflow: hidden;
+  padding: 11px 22px !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  letter-spacing: .05em !important;
+  color: #fff !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .5) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s, box-shadow .2s !important;
+}
+[data-tc-view="modal"] div:has(> button.MuiButton-contained + button.MuiButton-contained) > button:first-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 55%), rgba(51, 65, 85, .78) !important;
+  box-shadow: 0 8px 20px -8px rgba(15, 33, 51, .6), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+}
+[data-tc-view="modal"] div:has(> button.MuiButton-contained + button.MuiButton-contained) > button:last-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .8), rgba(59, 108, 246, .8)) !important;
+  box-shadow: 0 8px 22px -6px rgba(31, 120, 230, .6), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+}
+[data-tc-view="modal"] div:has(> button.MuiButton-contained + button.MuiButton-contained) > button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* Botão "ir para o fim" */
+body:has(#contentCenterHeader) [class*="react-scroll-to-bottom--css"] > button {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  cursor: pointer;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>") center / 18px no-repeat,
+    linear-gradient(135deg, rgba(31, 165, 230, .9), rgba(59, 108, 246, .9)) !important;
+  border: 1px solid rgba(255, 255, 255, .6) !important;
+  box-shadow: 0 6px 14px -4px rgba(31, 100, 230, .6);
+  transition: transform .15s;
+}
+body:has(#contentCenterHeader) [class*="react-scroll-to-bottom--css"] > button:hover { transform: translateY(2px); }
+
+@media (max-width: 700px) {
+  [data-tc-chat] > [data-tc-dir] { max-width: 92%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#contentCenterHeader) * { animation: none !important; transition: none !important; }
+}
+
+/* ======================================================================
+   Chat no painel central (fora do modal)
+   ====================================================================== */
+/* O site dá a este contêiner altura em vh, maior que o espaço real: a barra de digitação ficava cortada. */
+div:has(> [data-tc-view="panel"]) {
+  height: 100% !important;
+  box-sizing: border-box;
+  border: 0 !important;          /* linha cinza de 1px que o site desenha em volta do chat */
+  box-shadow: none !important;
+  background: transparent !important;
+}
+/* Coluna de vidro do chat: menos espaço interno, para o chat aproveitar a largura/altura */
+div:has(> div > [data-tc-view="panel"]) {
+  padding: 6px !important;
+  box-sizing: border-box;
+}
+
+[data-tc-view="panel"] {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  height: 100% !important;
+  max-height: 100%;
+  padding: 10px !important;
+  box-sizing: border-box;
+  background: transparent !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+}
+
+/* Cabeçalho do cliente: card de vidro */
+[data-tc-view="panel"] > #contentCenterHeader {
+  position: relative; /* âncora do botão "Editar", posicionado ao lado de "Fechar janela" */
+  height: auto !important;
+  padding: 12px 16px !important;
+  gap: 14px;
+  align-items: center !important;
+  background:
+    linear-gradient(120deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 60%, transparent),
+    rgba(255, 255, 255, .72) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px -12px rgba(15, 33, 51, .35), inset 0 1px 0 #fff;
+}
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child {
+  padding-right: 92px;   /* espaço do botão "Editar" */
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Avatar em círculo com gradiente */
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 46px !important;
+  height: 46px !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  font-size: 0 !important;
+  color: #fff !important;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 6px 14px -4px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 3px rgba(255, 255, 255, .8);
+}
+
+/* Nome + editar */
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > div { min-width: 0; }
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > div > div:first-child {
+  display: block;   /* o "editar" acompanha o fim do nome, mesmo quando ele quebra em duas linhas */
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: .01em;
+  line-height: 1.2 !important;
+  color: var(--tc-text) !important;
+}
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > div > div:first-child > span { display: none !important; }
+[data-tc-view="panel"] > #contentCenterHeader a {
+  position: absolute;
+  top: 13px;               /* mesma linha do "Fechar janela" */
+  right: 136px;            /* 17px de margem + 111px do botão Fechar + 8px de espaço */
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--tc-accent-2) !important;
+  text-decoration: none !important;
+  border-radius: 999px;
+  background: rgba(59, 108, 246, .1);
+  border: 1px solid rgba(59, 108, 246, .25);
+  transition: background .2s, color .2s, transform .15s;
+}
+[data-tc-view="panel"] > #contentCenterHeader a:hover { color: #fff !important; background: linear-gradient(135deg, #1fa5e6, #3b6cf6); transform: translateY(-1px); }
+
+/* Linha "api | id" discreta */
+/* Linha "api | id do contato": oculta */
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > div > div:nth-child(2) { display: none !important; }
+
+/* Tags: menores e mais discretas */
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > div > div:nth-child(3) {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 5px;
+  height: auto !important;
+  width: auto !important;
+  margin: 6px 0 0 !important;
+  padding: 0 !important;
+}
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > div > div:nth-child(3) > button {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 2px 9px !important;
+  white-space: nowrap;
+  font-family: inherit !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .03em;
+  color: #3f5266 !important;
+  background: rgba(15, 33, 51, .06) !important;
+  border: 1px solid rgba(15, 33, 51, .1) !important;
+  border-radius: 999px !important;
+  box-shadow: none;
+  transition: background .18s, color .18s, border-color .18s, transform .15s;
+}
+[data-tc-view="panel"] > #contentCenterHeader > div:first-child > div > div:nth-child(3) > button:hover {
+  transform: translateY(-1px);
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(31, 165, 230, .95), rgba(59, 108, 246, .95)) !important;
+  border-color: rgba(255, 255, 255, .6) !important;
+}
+
+/* Lado direito: fechar + horário */
+[data-tc-view="panel"] > #contentCenterHeader > div:last-child {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-end !important;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 6px;
+  width: auto !important;
+}
+[data-tc-view="panel"] > #contentCenterHeader > div:last-child > button {
+  width: auto !important;
+  height: 26px !important;
+  padding: 0 12px !important;
+  white-space: nowrap;
+  font-family: inherit !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  color: #dc2626 !important;
+  background: rgba(239, 68, 68, .1) !important;
+  border: 1px solid rgba(239, 68, 68, .22) !important;
+  border-radius: 999px !important;
+  transition: background .2s, color .2s;
+}
+[data-tc-view="panel"] > #contentCenterHeader > div:last-child > button:hover { background: #ef4444 !important; color: #fff !important; }
+[data-tc-view="panel"] > #contentCenterHeader time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px !important;
+  color: var(--tc-muted) !important;
+}
+/* Lista de mensagens ocupa o espaço restante */
+[data-tc-view="panel"] > [class*="react-scroll-to-bottom--css"] { flex: 1 1 auto; min-height: 0; }
+
+/* Aviso do sistema (conversa iniciada...) */
+[data-tc-chat] > div:not([data-tc-dir]) { text-align: center; margin: 0 0 14px !important; }
+[data-tc-chat] > div:not([data-tc-dir]) p {
+  display: inline-block;
+  margin: 0 !important;
+  padding: 6px 14px;
+  font-size: 12px !important;
+  line-height: 1.4;
+  color: #0f766e !important;
+  background: rgba(20, 184, 166, .14);
+  border: 1px solid rgba(20, 184, 166, .25);
+  border-radius: 999px;
+}
+
+/* Barra de digitação: veja css/compositor.css */
+
+/* ---------- Botão "responder" do balão (aparece ao passar o mouse) ---------- */
+[data-tc-chat] > [data-tc-dir] > div > #reply {
+  position: absolute !important;
+  top: 8px !important;      /* abaixo da linha de hora/nome */
+  right: -14px !important;  /* metade para fora: continua dentro do hover do balão */
+  left: auto !important;
+  z-index: 3;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
+  color: #3b6cf6 !important; /* vence o "span { color: inherit }" dos balões */
+  background: linear-gradient(180deg, #ffffff, #eef4fc);
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 50%;
+  box-shadow: 0 8px 16px -6px rgba(15, 33, 51, .5), 0 2px 0 #c9d5e3, inset 0 1px 0 #fff;
+  text-shadow: none;
+  animation: tc-reply-in .18s cubic-bezier(.2, .9, .3, 1.3) both;
+  transition: background .2s, color .2s, transform .15s, box-shadow .2s;
+}
+@keyframes tc-reply-in {
+  from { opacity: 0; scale: .5; }
+  to   { opacity: 1; scale: 1; }
+}
+[data-tc-chat] > [data-tc-dir] > div > #reply > svg {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  color: inherit !important;
+  fill: currentColor !important;
+}
+[data-tc-chat] > [data-tc-dir] > div > #reply:hover {
+  color: #fff !important;
+  background: linear-gradient(135deg, #1fa5e6, #3b6cf6);
+  transform: scale(1.1);
+  box-shadow: 0 10px 18px -6px rgba(31, 100, 230, .7), 0 2px 0 #1b53b8, inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+[data-tc-chat] > [data-tc-dir] > div > #reply:active { transform: scale(.95); }
+
+/* dica "Responder" ao lado do botão */
+[data-tc-chat] > [data-tc-dir] > div > #reply::after {
+  content: "Responder";
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  translate: 4px -50%;
+  padding: 4px 9px;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(15, 33, 51, .88);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s, translate .15s;
+}
+[data-tc-chat] > [data-tc-dir] > div > #reply:hover::after { opacity: 1; translate: 0 -50%; }
+@media (prefers-reduced-motion: reduce) {
+  [data-tc-chat] > [data-tc-dir] > div > #reply { animation: none; }
+}
+
+/* Divisor "FIM DO ATENDIMENTO ANTERIOR": linha com texto no meio, em vez de uma faixa amarela */
+[data-tc-chat] > div:not([data-tc-dir]):not(:has(p)):not(:has(*)) {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 18px !important;
+  padding: 0 !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #b45309 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+[data-tc-chat] > div:not([data-tc-dir]):not(:has(p)):not(:has(*))::before,
+[data-tc-chat] > div:not([data-tc-dir]):not(:has(p)):not(:has(*))::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 119, 6, .55));
+}
+[data-tc-chat] > div:not([data-tc-dir]):not(:has(p)):not(:has(*))::after {
+  background: linear-gradient(90deg, rgba(217, 119, 6, .55), transparent);
+}
+

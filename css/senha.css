@@ -1,0 +1,243 @@
+/* TopChannel Melhorado — modal "Troca de Senha" (Dialog do MUI) + medidor de força (js/senha.js)
+   + menu do usuário (item "Troca de Senha"). Identificação por estrutura: Dialog com título e 2 campos com botão de olho. */
+
+/* ---------- Fundo ---------- */
+.MuiDialog-root:has(.MuiDialog-paper .MuiInputAdornment-root .MuiIconButton-root) > .MuiBackdrop-root {
+  background: rgba(10, 25, 41, .5) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* ---------- Card ---------- */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) {
+  --tc-accent: #1fa5e6;
+  --tc-accent-2: #3b6cf6;
+  --tc-text: #0f2133;
+  --tc-muted: #5b6b7c;
+  width: min(460px, calc(100vw - 32px));
+  margin: 16px;
+  overflow: hidden;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 55%, rgba(20, 184, 166, .07)),
+    rgba(250, 252, 255, .9) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 26px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 #fff !important;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDivider-root { display: none; }
+
+/* Título com ícone de chave */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogTitle-root { padding: 26px 28px 6px; }
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogTitle-root h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  color: var(--tc-text) !important;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogTitle-root h2::before {
+  content: "";
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='7.5' cy='15.5' r='4.5'/><path d='M10.7 12.3L21 2M16 7l3 3M14 9l2 2'/></svg>") center / 18px no-repeat,
+    linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 8px 18px -6px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* ---------- Campos ---------- */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogContent-root {
+  padding: 14px 28px 6px !important;
+  overflow: visible;
+  border: 0 !important;           /* o site põe uma faixa escura de 10px na esquerda */
+  background: transparent !important;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiTextField-root { margin: 26px 0 0 !important; }
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiOutlinedInput-root {
+  min-height: 48px;
+  background: rgba(255, 255, 255, .85);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 3px rgba(15, 33, 51, .06);
+  transition: box-shadow .2s, background .2s;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiOutlinedInput-notchedOutline {
+  border: 1px solid rgba(15, 33, 51, .14) !important;
+  border-radius: 14px !important;
+  transition: border-color .2s, box-shadow .2s;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: rgba(31, 165, 230, .5) !important; }
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiOutlinedInput-root.Mui-focused { background: #fff; }
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--tc-accent) !important;
+  border-width: 1px !important;
+  box-shadow: 0 0 0 4px rgba(31, 165, 230, .2);
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiOutlinedInput-input {
+  padding: 14px 14px !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  color: var(--tc-text) !important;
+  caret-color: var(--tc-accent-2);
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiInputLabel-root {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  color: var(--tc-muted) !important;
+}
+/* rótulo (ainda não "flutuando") centralizado na altura do campo de 48px */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiInputLabel-outlined:not(.MuiInputLabel-shrink) { transform: translate(14px, 15px) scale(1); }
+/* rótulo flutuante: sobe para ACIMA do campo (antes ficava em cima da borda e a linha cortava o texto) */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiInputLabel-outlined.MuiInputLabel-shrink {
+  transform: translate(2px, -22px) scale(.85);
+  transform-origin: top left;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiOutlinedInput-notchedOutline legend { display: none !important; }   /* sem o "recorte" na borda */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiInputLabel-root.Mui-focused { color: var(--tc-accent-2) !important; font-weight: 600; }
+
+/* botão de olho (mostrar/ocultar) */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiInputAdornment-root .MuiIconButton-root {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin-right: 2px;
+  color: var(--tc-muted);
+  border-radius: 50%;
+  transition: background .2s, color .2s;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiInputAdornment-root .MuiIconButton-root:hover { color: var(--tc-accent-2); background: rgba(31, 165, 230, .14); }
+
+/* ---------- Medidor de força (criado por js/senha.js) ---------- */
+#tc-pw-meter { margin: 10px 2px 2px; font-family: "Inter", "Roboto", system-ui, sans-serif; }
+#tc-pw-meter .tc-pw-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#tc-pw-meter .tc-pw-bars i {
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(15, 33, 51, .12);
+  box-shadow: inset 0 1px 2px rgba(15, 33, 51, .12);
+  transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+#tc-pw-meter .tc-pw-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 7px; }
+#tc-pw-meter .tc-pw-hint { font-size: 11.5px; color: #5b6b7c; line-height: 1.35; }
+#tc-pw-meter .tc-pw-label {
+  flex: none;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #5b6b7c;
+  background: rgba(15, 33, 51, .07);
+  border-radius: 999px;
+  transition: color .3s, background .3s;
+}
+/* 1 = Fraca (vermelho), 2 = Média (âmbar), 3 = Forte (verde) */
+#tc-pw-meter[data-level="1"] .tc-pw-bars i:nth-child(1) { background: linear-gradient(90deg, #fb7185, #ef4444); box-shadow: 0 2px 6px -2px rgba(239, 68, 68, .7); }
+#tc-pw-meter[data-level="1"] .tc-pw-label { color: #b91c1c; background: rgba(239, 68, 68, .14); }
+#tc-pw-meter[data-level="2"] .tc-pw-bars i:nth-child(-n+2) { background: linear-gradient(90deg, #fbbf24, #f59e0b); box-shadow: 0 2px 6px -2px rgba(245, 158, 11, .7); }
+#tc-pw-meter[data-level="2"] .tc-pw-label { color: #b45309; background: rgba(245, 158, 11, .16); }
+#tc-pw-meter[data-level="3"] .tc-pw-bars i { background: linear-gradient(90deg, #34d399, #10b981); box-shadow: 0 2px 6px -2px rgba(16, 185, 129, .7); }
+#tc-pw-meter[data-level="3"] .tc-pw-label { color: #047857; background: rgba(16, 185, 129, .16); }
+#tc-pw-meter[data-level="0"] .tc-pw-label { color: #94a3b8; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+/* coincidência das senhas */
+#tc-pw-match {
+  min-height: 0;
+  margin: 6px 4px 0;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+#tc-pw-match:not(:empty)::before { margin-right: 6px; font-weight: 800; }
+#tc-pw-match[data-state="ok"] { color: #047857; }
+#tc-pw-match[data-state="ok"]::before { content: "\2713"; }
+#tc-pw-match[data-state="erro"] { color: #b91c1c; }
+#tc-pw-match[data-state="erro"]::before { content: "\2715"; }
+
+/* ---------- Ações ---------- */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogActions-root {
+  padding: 16px 28px 24px !important;
+  gap: 12px;
+  justify-content: space-between;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogActions-root > :not(:first-child) { margin-left: 0 !important; }
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogActions-root button {
+  flex: 1 1 0;
+  height: 44px;
+  padding: 0 22px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s, opacity .2s, box-shadow .2s !important;
+}
+/* Cancelar: cinza acrílico */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogActions-root button:first-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 55%), rgba(51, 65, 85, .8) !important;
+  box-shadow: 0 8px 20px -8px rgba(15, 33, 51, .6), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+}
+/* Confirmar: azul acrílico (esmaecido enquanto desabilitado) */
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogActions-root button:last-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .95), rgba(59, 108, 246, .95)) !important;
+  box-shadow: 0 10px 22px -8px rgba(31, 120, 230, .65), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogActions-root button:disabled {
+  opacity: .45;
+  filter: saturate(.5);
+  box-shadow: none !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.MuiDialog-paper:has(.MuiInputAdornment-root .MuiIconButton-root) .MuiDialogActions-root button:not(:disabled):hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+/* ---------- Menu do usuário ("Troca de Senha") ---------- */
+.MuiPopover-paper:has(> li[role="menuitem"]) {
+  padding: 6px !important;
+  background: rgba(255, 255, 255, .92) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .95) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 50px -16px rgba(10, 25, 41, .5), 0 0 0 1px rgba(15, 33, 51, .05) !important;
+  transform: none !important;
+  transition: opacity .16s ease !important;
+}
+.MuiPopover-paper > li.MuiMenuItem-root {
+  gap: 10px;
+  min-height: 40px;
+  padding: 9px 14px !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600;
+  color: #0f2133 !important;
+  border-radius: 10px;
+  transition: background .15s, color .15s;
+}
+.MuiPopover-paper > li.MuiMenuItem-root::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b6cf6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='7.5' cy='15.5' r='4.5'/><path d='M10.7 12.3L21 2M16 7l3 3M14 9l2 2'/></svg>") center / contain no-repeat;
+}
+.MuiPopover-paper > li.MuiMenuItem-root:hover { background: rgba(31, 165, 230, .14) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #tc-pw-meter .tc-pw-bars i, #tc-pw-meter .tc-pw-label { transition: none; }
+}

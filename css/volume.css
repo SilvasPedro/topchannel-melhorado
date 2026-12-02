@@ -1,0 +1,146 @@
+/* TopChannel Melhorado — Popover "Volume das notificações" (3 sliders) em vidro.
+   Alvo: o paper do Popover que contém sliders do MUI (não depende das classes jssNN). */
+
+/* Card de vidro */
+.MuiPopover-paper:has(.MuiSlider-root) {
+  --tc-accent: #1fa5e6;
+  --tc-accent-2: #3b6cf6;
+  --tc-text: #0f2133;
+  --tc-muted: #5b6b7c;
+  margin-top: 8px;
+  overflow: visible !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .16), rgba(99, 102, 241, .12) 55%, rgba(20, 184, 166, .10)),
+    rgba(255, 255, 255, .46) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .8) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 30px 60px -20px rgba(10, 25, 41, .55), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+  animation: tc-ov-in .2s ease-out both;
+}
+.MuiPopover-paper:has(.MuiSlider-root) > div {
+  width: auto !important;
+  min-width: 330px;
+  padding: 18px 20px 14px !important;
+}
+
+/* Título com ícone de alto-falante */
+.MuiPopover-paper:has(.MuiSlider-root) h6 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--tc-text) !important;
+}
+.MuiPopover-paper:has(.MuiSlider-root) h6::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5L6 9H3v6h3l5 4V5z'/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg>") center / 15px no-repeat,
+    linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 6px 12px -4px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* Cada linha: rótulo + slider + valor */
+.MuiPopover-paper:has(.MuiSlider-root) h6 ~ div {
+  height: auto !important;
+  margin: 0 0 8px !important;
+  padding: 10px 14px 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .28));
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.MuiPopover-paper:has(.MuiSlider-root) h6 ~ div > p {
+  margin: 0 0 2px !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--tc-text) !important;
+}
+.MuiPopover-paper:has(.MuiSlider-root) h6 ~ div > div {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  height: 30px !important;
+}
+
+/* Slider */
+.MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-root {
+  flex: 1 1 auto;
+  width: auto !important;
+  height: 30px;
+  padding: 0 !important;
+  color: var(--tc-accent-2);
+  cursor: pointer;
+}
+.MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-rail {
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 6px;
+  background: rgba(15, 33, 51, .14);
+  opacity: 1;
+  box-shadow: inset 0 1px 2px rgba(15, 33, 51, .15);
+}
+.MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-track {
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 2px 6px -2px rgba(59, 108, 246, .6);
+}
+/* Botão do slider (thumb) em relevo */
+.MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-thumb {
+  top: 50% !important;      /* centraliza na trilha (o site usa top:0 + margem própria) */
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  background: linear-gradient(180deg, #ffffff, #e9f0fa);
+  border: 2px solid #3b6cf6;
+  box-shadow: 0 6px 12px -4px rgba(15, 33, 51, .5), 0 2px 0 #c3d1e6, inset 0 1px 0 #fff;
+  transition: transform .15s, box-shadow .2s;
+}
+.MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-thumb:hover,
+.MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-thumb.Mui-focusVisible {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 7px rgba(31, 165, 230, .2), 0 6px 12px -4px rgba(15, 33, 51, .5), 0 2px 0 #c3d1e6;
+}
+.MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-thumb.Mui-active { transform: scale(1.18); box-shadow: 0 0 0 9px rgba(31, 165, 230, .24), 0 6px 12px -4px rgba(15, 33, 51, .5); }
+
+/* Valor em pílula */
+.MuiPopover-paper:has(.MuiSlider-root) .MuiTypography-caption {
+  flex: none;
+  min-width: 48px;
+  height: 22px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--tc-accent-2) !important;
+  background: linear-gradient(135deg, rgba(59, 108, 246, .14), rgba(31, 165, 230, .1));
+  border: 1px solid rgba(59, 108, 246, .28);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .MuiPopover-paper:has(.MuiSlider-root) { animation: none; }
+  .MuiPopover-paper:has(.MuiSlider-root) .MuiSlider-thumb { transition: none; }
+}

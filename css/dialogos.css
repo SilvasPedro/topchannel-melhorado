@@ -1,0 +1,267 @@
+/* TopChannel Melhorado — Diálogos de confirmação (react-confirm-alert) */
+
+.react-confirm-alert-overlay {
+  background: rgba(10, 25, 41, .5) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+  animation: tc-ov-in .2s ease-out both !important;
+}
+@keyframes tc-ov-in { from { opacity: 0; } to { opacity: 1; } }
+
+.react-confirm-alert-body {
+  position: relative;
+  width: 100% !important;
+  max-width: 420px !important;
+  padding: 92px 28px 24px !important;
+  box-sizing: border-box;
+  text-align: center !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif !important;
+  font-size: 14px;
+  color: #5b6b7c !important;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 60%, transparent),
+    rgba(250, 252, 255, .86) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 24px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 #fff !important;
+  animation: tc-dlg-in .3s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes tc-dlg-in {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Ícone de pergunta */
+.react-confirm-alert-body::before {
+  content: "?";
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 10px 22px -6px rgba(59, 108, 246, .65), inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 5px rgba(255, 255, 255, .7);
+}
+
+.react-confirm-alert-body > h1 {
+  margin: 0 0 8px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #0f2133 !important;
+  word-break: break-word;
+}
+
+.react-confirm-alert-button-group {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 10px;
+  margin-top: 22px !important;
+}
+
+/* Botões acrílicos: Sim = azul, Não = neutro */
+.react-confirm-alert-button-group > button {
+  flex: 1 1 0;
+  max-width: 150px;
+  padding: 11px 20px !important;
+  margin: 0 !important;
+  cursor: pointer;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s, box-shadow .2s;
+}
+.react-confirm-alert-button-group > button:first-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .9), rgba(59, 108, 246, .9)) !important;
+  box-shadow: 0 8px 22px -6px rgba(31, 120, 230, .6), inset 0 1px 0 rgba(255, 255, 255, .65);
+}
+.react-confirm-alert-button-group > button:last-child {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 55%), rgba(51, 65, 85, .78) !important;
+  box-shadow: 0 8px 20px -8px rgba(15, 33, 51, .6), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.react-confirm-alert-button-group > button:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.react-confirm-alert-button-group > button:active { transform: none; }
+.react-confirm-alert-button-group > button:focus-visible { outline: 3px solid rgba(31, 165, 230, .45); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .react-confirm-alert-overlay, .react-confirm-alert-body { animation: none !important; }
+}
+
+/* =====================================================================
+   Modal "Meus setores" (lista de seleção com Fechar)
+   ===================================================================== */
+div:has(~ div > h2 + nav.MuiList-root) {
+  background: rgba(10, 25, 41, .5) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+div:has(> h2 + nav.MuiList-root) {
+  width: min(440px, calc(100vw - 32px)) !important;
+  height: auto !important;
+  box-sizing: border-box;
+  padding: 26px 24px 22px !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 60%, transparent),
+    rgba(250, 252, 255, .88) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 #fff !important;
+  /* sem transform na animação: o site centraliza o modal com transform */
+  animation: tc-ov-in .25s ease-out both;
+}
+
+div:has(> h2 + nav.MuiList-root) > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px !important;
+  font-family: inherit !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #0f2133 !important;
+}
+div:has(> h2 + nav.MuiList-root) > h2::before {
+  content: "";
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h18M3 12h18M3 17h12'/></svg>") center / 18px no-repeat,
+    linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 8px 18px -6px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+/* Lista */
+div:has(> h2 + nav.MuiList-root) > nav.MuiList-root {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+div:has(> h2 + nav.MuiList-root) .MuiListItem-root {
+  min-height: 46px;
+  padding: 0 14px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, .7) !important;
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 4px 12px -8px rgba(15, 33, 51, .35);
+  transition: transform .15s, background .2s, box-shadow .2s;
+}
+div:has(> h2 + nav.MuiList-root) .MuiListItem-root:hover {
+  background: #fff !important;
+  transform: translateX(2px);
+  box-shadow: 0 8px 18px -10px rgba(15, 33, 51, .45);
+}
+div:has(> h2 + nav.MuiList-root) .MuiListItemText-primary {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #0f2133 !important;
+}
+/* Item atual (tem ícone de check): destaque azul */
+div:has(> h2 + nav.MuiList-root) .MuiListItem-root:has(.MuiListItemIcon-root) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .25), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .92), rgba(59, 108, 246, .92)) !important;
+  border-color: rgba(255, 255, 255, .55);
+  box-shadow: 0 10px 22px -8px rgba(31, 100, 230, .6), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+div:has(> h2 + nav.MuiList-root) .MuiListItem-root:has(.MuiListItemIcon-root) .MuiListItemText-primary,
+div:has(> h2 + nav.MuiList-root) .MuiListItem-root:has(.MuiListItemIcon-root) svg {
+  color: #fff !important;
+  fill: #fff !important;
+}
+div:has(> h2 + nav.MuiList-root) .MuiListItemIcon-root { min-width: 36px !important; }
+
+/* Botão Fechar acrílico */
+div:has(> h2 + nav.MuiList-root) > button.MuiButton-contained {
+  display: flex;
+  margin: 18px 0 0 auto !important;
+  padding: 10px 24px !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em;
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 55%), rgba(51, 65, 85, .8) !important;
+  border: 1px solid rgba(255, 255, 255, .5) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 8px 20px -8px rgba(15, 33, 51, .6), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s !important;
+}
+div:has(> h2 + nav.MuiList-root) > button.MuiButton-contained:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+/* =====================================================================
+   Loading de modais (paper só com um spinner, antes do conteúdo chegar)
+   ===================================================================== */
+div:has(~ div[tabindex="-1"]:has(> div:only-child > .MuiCircularProgress-root:only-child)) {
+  background: rgba(10, 25, 41, .5) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+div[tabindex="-1"]:has(> div:only-child > .MuiCircularProgress-root:only-child) {
+  width: 230px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 30px 24px 26px !important;
+  box-sizing: border-box;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 60%, transparent),
+    rgba(250, 252, 255, .86) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 #fff !important;
+  outline: none;
+  /* só opacidade: o site centraliza o modal com transform */
+  animation: tc-ov-in .2s ease-out both;
+}
+div[tabindex="-1"] > div:only-child:has(> .MuiCircularProgress-root:only-child) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: auto !important;
+  padding: 0 !important;
+}
+div[tabindex="-1"] > div:only-child > .MuiCircularProgress-root:only-child {
+  width: 46px !important;
+  height: 46px !important;
+  color: #1fa5e6 !important;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px rgba(31, 165, 230, .14), 0 10px 22px -8px rgba(59, 108, 246, .5);
+}
+div[tabindex="-1"] > div:only-child > .MuiCircularProgress-root:only-child .MuiCircularProgress-circle { stroke-width: 3.2; stroke-linecap: round; }
+div[tabindex="-1"] > div:only-child:has(> .MuiCircularProgress-root:only-child)::after {
+  content: "Carregando…";
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #5b6b7c;
+}

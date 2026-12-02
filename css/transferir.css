@@ -1,0 +1,180 @@
+/* TopChannel Melhorado — Modal "Transferir atendimento" (escolha: departamento / operador).
+   Paper = div com h2 + div > (p + div > button outlined). Não depende das classes jssNN. */
+
+/* Fundo */
+div:has(~ div:has(> h2 + div > p + div > button.MuiButton-outlined)) {
+  background: rgba(10, 25, 41, .5) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Card */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) {
+  --tc-accent: #1fa5e6;
+  --tc-accent-2: #3b6cf6;
+  --tc-text: #0f2133;
+  --tc-muted: #5b6b7c;
+  width: min(500px, calc(100vw - 32px)) !important;
+  height: auto !important;
+  box-sizing: border-box;
+  padding: 26px 28px 22px !important;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  background:
+    linear-gradient(160deg, rgba(31, 165, 230, .10), rgba(99, 102, 241, .08) 55%, rgba(20, 184, 166, .07)),
+    rgba(250, 252, 255, .9) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 40px 80px -20px rgba(10, 25, 41, .55), inset 0 1px 0 #fff !important;
+  /* só opacidade: o site centraliza o modal com transform */
+  animation: tc-ov-in .25s ease-out both;
+}
+
+/* Título com ícone em destaque */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px !important;
+  font-family: inherit !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: var(--tc-text) !important;
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 > svg {
+  box-sizing: content-box;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 9px;
+  color: #fff !important;
+  fill: #fff !important;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #38bdf8, #4f6cf5);
+  box-shadow: 0 8px 18px -6px rgba(59, 108, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div { height: auto !important; }
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p {
+  margin: 0 0 16px !important;
+  font-size: 13.5px !important;
+  color: var(--tc-muted) !important;
+}
+
+/* As duas opções viram cards grandes com ícone */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  height: auto !important;
+  margin: 0 !important;
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100% !important;
+  height: 116px !important;
+  margin: 0 !important;
+  padding: 14px 10px !important;
+  cursor: pointer;
+  font-family: inherit !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(244, 249, 255, .8)) !important;
+  border: 1px solid rgba(255, 255, 255, .95) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 20px -12px rgba(15, 33, 51, .45), 0 3px 0 #d3dde9, inset 0 1px 0 #fff !important;
+  transition: transform .18s, box-shadow .2s, border-color .2s, background .2s;
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button .MuiButton-label {
+  width: auto;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--tc-text) !important;
+}
+/* ícone circular acima do texto */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-size: 22px, auto;
+  box-shadow: 0 8px 16px -6px rgba(15, 33, 51, .45), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+/* departamento = azul (prédio) */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button:first-child::before {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1'/></svg>"),
+    linear-gradient(135deg, #38bdf8, #4f6cf5);
+}
+/* operador = verde-água (pessoa) */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button:last-child::before {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 3.6-7 8-7s8 3 8 7'/></svg>"),
+    linear-gradient(135deg, #2dd4bf, #0d9488);
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button:first-child:hover { border-color: rgba(59, 108, 246, .55) !important; }
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button:last-child:hover { border-color: rgba(13, 148, 136, .55) !important; }
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button:hover {
+  transform: translateY(-3px);
+  background: #fff !important;
+  box-shadow: 0 16px 28px -14px rgba(15, 33, 51, .5), 0 3px 0 #d3dde9, inset 0 1px 0 #fff !important;
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button:active { transform: translateY(0); }
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > h2 + div > p + div > button:focus-visible { outline: 3px solid rgba(31, 165, 230, .45); outline-offset: 2px; }
+
+/* Rodapé: Transferir / Cancelar */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child { height: auto !important; margin-top: 20px; }
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child > p {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: auto !important;
+  margin: 0 !important;
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child button {
+  height: 42px;
+  padding: 0 22px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  transition: transform .15s, filter .2s, opacity .2s, box-shadow .2s !important;
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child button .MuiButton-label { gap: 8px; }
+/* Cancelar (cinza acrílico) */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child button:last-child {
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 55%), rgba(51, 65, 85, .8) !important;
+  border: 1px solid rgba(255, 255, 255, .5) !important;
+  box-shadow: 0 8px 20px -8px rgba(15, 33, 51, .6), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+}
+/* Transferir (azul acrílico; esmaecido enquanto desabilitado) */
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child button:first-child {
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .95), rgba(59, 108, 246, .95)) !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  box-shadow: 0 8px 22px -6px rgba(31, 120, 230, .6), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child button svg { fill: #fff !important; color: #fff !important; }
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child button:first-child.Mui-disabled {
+  opacity: .45;
+  filter: saturate(.5);
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+div:has(> h2 + div > p + div > button.MuiButton-outlined) > div:last-child button:not(.Mui-disabled):hover { transform: translateY(-1px); filter: brightness(1.1); }

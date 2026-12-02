@@ -1,0 +1,215 @@
+/* TopChannel Melhorado — Modal "Faturas do Cliente" (filtros de data/seleção + Filtrar).
+   Corrige o layout quebrado: os 11 filtros em coluna única estouravam a altura do modal.
+   Agora: card com altura limitada, filtros em 2 colunas e rolagem interna se precisar.
+   Paper = div com h2 + div > .MuiGrid-container que tenha campo de data. Carrega depois de contato.css. */
+
+/* Card: altura limitada à janela, em coluna, sem estourar */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) {
+  width: min(660px, calc(100vw - 32px)) !important;
+  max-height: calc(100vh - 40px);
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 24px 28px 22px !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > h2 {
+  flex: none;
+  margin: 0 0 14px !important;
+}
+
+/* Conteúdo rola por dentro (a página/modal não estoura) */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > h2 + div {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+  overflow-y: auto;
+  padding: 2px 8px 4px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 33, 51, .3) transparent;
+}
+
+/* "Filtros" (ícone + título da seção) */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > h2 + div > div:not(.MuiGrid-container) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: auto !important;
+  margin: 0 0 12px !important;
+  padding: 5px 12px 5px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--tc-accent-2);
+  background: rgba(59, 108, 246, .1);
+  border: 1px solid rgba(59, 108, 246, .22);
+  border-radius: 999px;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > h2 + div > div:not(.MuiGrid-container) svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--tc-accent-2) !important;
+  fill: var(--tc-accent-2) !important;
+}
+
+/* Filtros em duas colunas */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-container {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  width: 100% !important;
+  margin: 0 !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-item {
+  min-width: 0;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-item > span { display: block; }
+/* Filtrar e Limpar empilhados, cada um ocupando a linha toda */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-item:has(> button) { display: flex; grid-column: 1 / -1; }
+
+/* Campos (variante outlined do MUI): caixa arredondada, rótulo pequeno acima */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiFormControl-root { width: 100% !important; margin: 0 !important; }
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiOutlinedInput-root {
+  min-height: 44px;
+  padding: 0 !important;
+  background: rgba(255, 255, 255, .85);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 3px rgba(15, 33, 51, .06);
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiOutlinedInput-notchedOutline {
+  top: 0 !important;
+  border: 1px solid rgba(15, 33, 51, .12) !important;
+  border-radius: 14px !important;
+  transition: border-color .2s, box-shadow .2s;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiOutlinedInput-notchedOutline legend { display: none !important; }
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: rgba(31, 165, 230, .5) !important; }
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiOutlinedInput-root.Mui-focused { background: #fff; }
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--tc-accent) !important;
+  border-width: 1px !important;
+  box-shadow: 0 0 0 4px rgba(31, 165, 230, .2);
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiOutlinedInput-input {
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 14px !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  color: var(--tc-text) !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiSelect-select {
+  display: flex;
+  align-items: center;
+  padding: 0 34px 0 14px !important;
+  line-height: 44px;
+  background: transparent !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiSelect-icon {
+  right: 10px;
+  color: var(--tc-accent-2) !important;
+  fill: var(--tc-accent-2) !important;
+}
+/* ícone do calendário nativo */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: .65;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background .15s, opacity .15s;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; background: rgba(31, 165, 230, .15); }
+
+/* Botão Filtrar (azul acrílico, largura total) */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-item > button.MuiButton-contained {
+  width: 100%;
+  height: 46px;
+  margin-top: 2px;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em;
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(31, 165, 230, .95), rgba(59, 108, 246, .95)) !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 10px 22px -8px rgba(31, 120, 230, .65), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-item > button.MuiButton-contained:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+/* Telas estreitas: uma coluna */
+@media (max-width: 560px) {
+  div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-container { grid-template-columns: 1fr; }
+}
+
+/* Limpar: vidro claro, secundário */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-item > button.MuiButton-outlined {
+  width: 100%;
+  height: 42px;
+  margin-top: -4px;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em;
+  color: var(--tc-text) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(244, 249, 255, .75)) !important;
+  border: 1px solid rgba(15, 33, 51, .14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 14px -10px rgba(15, 33, 51, .45), inset 0 1px 0 #fff;
+  transition: transform .15s, border-color .2s, box-shadow .2s !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) .MuiGrid-item > button.MuiButton-outlined:hover { transform: translateY(-1px); border-color: rgba(31, 165, 230, .5) !important; }
+
+/* Rodapé: contador de faturas + Fechar, compacto */
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > div:last-child {
+  flex: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: auto !important;
+  margin-top: 14px !important;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 33, 51, .08);
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > div:last-child > span {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  color: var(--tc-muted) !important;
+  background: rgba(15, 33, 51, .06);
+  border-radius: 999px;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > div:last-child > button {
+  height: 42px;
+  padding: 0 22px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, rgba(244, 63, 94, .95), rgba(220, 38, 38, .95)) !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 10px 24px -8px rgba(220, 38, 38, .65), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, .35);
+  transition: transform .15s, filter .2s !important;
+}
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > div:last-child > button svg { fill: #fff !important; color: #fff !important; }
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > div:last-child > button .MuiButton-label { gap: 8px; }
+div:has(> h2 + div > .MuiGrid-container input[type="date"]):not(:has(.MuiTableContainer-root)) > div:last-child > button:hover { transform: translateY(-1px); filter: brightness(1.1); }
